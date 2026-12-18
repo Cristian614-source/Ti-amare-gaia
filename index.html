@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TI AMO GAIAAAA</title>
+  <style>
+    :root {
+      --bg1: #0d1b2a;
+      --bg2: #1b263b;
+      --bear-dark: #7f4f24;
+      --bear-mid: #9c6644;
+      --bear-light: #ddb892;
+      --heart-1: #38bdf8;
+      --heart-2: #1d4ed8;
+      --shadow: rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, var(--bg2), var(--bg1) 75%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    svg {
+      width: min(78vw, 370px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 34px var(--shadow));
+    }
+
+    .ground {
+      opacity: 0.45;
+      transform-origin: 180px 338px;
+      animation: shadowPulse 3s ease-in-out infinite;
+    }
+
+    .body-group {
+      transform-origin: 180px 265px;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    .wave-arm {
+      transform-origin: 112px 218px;
+      animation: waveHello 1.4s ease-in-out infinite;
+    }
+
+    .heart-group {
+      transform-origin: 215px 245px;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    .blink-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blink 4.5s infinite;
+    }
+
+    @keyframes waveHello {
+      0%, 100% { transform: rotate(22deg); }
+      25%      { transform: rotate(-28deg); }
+      50%      { transform: rotate(16deg); }
+      75%      { transform: rotate(-24deg); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50%      { transform: translateY(-4px) scaleY(1.02); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1) rotate(-6deg); }
+      20%      { transform: scale(1.09) rotate(-4deg); }
+      40%      { transform: scale(0.98) rotate(-7deg); }
+      60%      { transform: scale(1.05) rotate(-5deg); }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.45; }
+      50%      { transform: scaleX(0.94); opacity: 0.32; }
+    }
+
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97%           { transform: scaleY(0.08); }
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #081221;
+      background: linear-gradient(135deg, #7dd3fc, #3b82f6);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transition: transform 0.15s ease;
+    }
+    button:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <svg id="scene" viewBox="0 0 360 370" aria-label="Orsetto bruno seduto con cuore blu che saluta">
+      <defs>
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="var(--heart-1)" />
+          <stop offset="100%" stop-color="var(--heart-2)" />
+        </linearGradient>
+        <radialGradient id="bgGlow" cx="50%" cy="48%" r="50%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Bagliore -->
+      <circle cx="185" cy="215" r="135" fill="url(#bgGlow)" />
+
+      <!-- Ombra a terra -->
+      <ellipse class="ground" cx="180" cy="336" rx="92" ry="14" fill="#020617" />
+
+      <g class="body-group">
+        <!-- Orecchie -->
+        <circle cx="132" cy="108" r="27" fill="var(--bear-dark)" />
+        <circle cx="132" cy="108" r="14" fill="var(--bear-light)" />
+        <circle cx="228" cy="108" r="27" fill="var(--bear-dark)" />
+        <circle cx="228" cy="108" r="14" fill="var(--bear-light)" />
+
+        <!-- Zampe posteriori (seduto) -->
+        <ellipse cx="126" cy="316" rx="34" ry="20" fill="var(--bear-dark)" />
+        <ellipse cx="126" cy="318" rx="20" ry="11" fill="var(--bear-light)" />
+        <ellipse cx="234" cy="316" rx="34" ry="20" fill="var(--bear-dark)" />
+        <ellipse cx="234" cy="318" rx="20" ry="11" fill="var(--bear-light)" />
+
+        <!--
